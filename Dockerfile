@@ -2,12 +2,12 @@ FROM node:22-bookworm-slim AS build
 
 WORKDIR /app
 
-COPY social-agent/package*.json ./
+COPY package*.json ./
 RUN npm ci --include=dev
 
-COPY social-agent/tsconfig.json ./tsconfig.json
-COPY social-agent/src ./src
-COPY nextjs/workers/social-scheduler/schedule.json ./config/schedule.json
+COPY tsconfig.json ./tsconfig.json
+COPY src ./src
+COPY config ./config
 
 RUN npm run build
 
@@ -19,7 +19,7 @@ RUN apt-get update \
   && apt-get install -y --no-install-recommends curl ca-certificates \
   && rm -rf /var/lib/apt/lists/*
 
-COPY social-agent/package*.json ./
+COPY package*.json ./
 RUN npm ci --omit=dev
 
 COPY --from=build /app/dist ./dist

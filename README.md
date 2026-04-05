@@ -41,7 +41,7 @@ Keep renders and temp media short-lived. Do not treat the container filesystem a
 
 1. Provision the Contabo VPS.
 2. Install Coolify.
-3. Create the app from this repo or a dedicated social-agent repo.
+3. Create the Coolify app from this repo.
 4. Mount the persistent volume.
 5. Set env vars from `.env.example` in Coolify or Doppler.
    Include the Zernio account IDs for each platform you actually plan to publish from.
@@ -50,6 +50,12 @@ Keep renders and temp media short-lived. Do not treat the container filesystem a
 7. Verify `GET /health`.
 8. Run one manual job.
 9. Watch logs for one full cycle before cutover.
+
+## Repo Notes
+
+- This repository is the standalone home for the service.
+- The checked-in `config/schedule.json` is the default schedule source of truth.
+- Override the schedule path with `SOCIAL_SCHEDULE_FILE` if needed.
 
 ## Cutover Notes
 

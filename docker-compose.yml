@@ -1,8 +1,8 @@
 services:
   social-agent:
     build:
-      context: ..
-      dockerfile: social-agent/Dockerfile
+      context: .
+      dockerfile: Dockerfile
     container_name: social-agent
     restart: unless-stopped
     ports:
